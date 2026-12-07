@@ -1,102 +1,373 @@
-<!-- YOUR PUBG STORE - LUXURY HEADER -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR PUBG STORE | Premium Gaming</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050b09;color:#fff;
+ font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  background: #080b09;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
+:root{
+ --gold:#e9bd50;
+ --green:#00b77a;
+ --dark:#07130f;
+ --muted:#a8b5ad;
 }
-
-.luxury-header {
-  background: linear-gradient(135deg, #080b09, #10271d);
-  border-bottom: 1px solid #b99b51;
-  padding: 22px 15px;
-  text-align: center;
+a{text-decoration:none;color:inherit}
+.topbar{
+ background:#030806;
+ border-bottom:1px solid #856c32;
+ padding:11px 5%;
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;
+ font-size:12px;color:#d9c68d;
 }
-
-.store-logo {
-  color: #d8b65b;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.nav{
+ padding:17px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:20px;background:#09130f;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #263c2e;
 }
-
-.owners {
-  color: #d5cba9;
-  font-size: 12px;
-  margin-top: 12px;
-  letter-spacing: 2px;
+.logo{
+ font-size:23px;font-weight:900;
+ color:var(--gold);letter-spacing:1px;
 }
-
-.owners span {
-  color: #e5c36b;
-  font-weight: bold;
+.navlinks{
+ display:flex;gap:20px;flex-wrap:wrap;
+ font-size:13px;color:#ddd;
 }
-
-.luxury-hero {
-  text-align: center;
-  padding: 75px 20px;
-  background:
-    radial-gradient(circle at top, #17452f, #080b09 70%);
+.navlinks a:hover{color:var(--gold)}
+.hero{
+ min-height:480px;
+ display:flex;align-items:center;
+ padding:65px 7%;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.48)),
+ url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1800') center/cover;
+ border-bottom:2px solid #b38b35;
 }
-
-.luxury-hero h1 {
-  color: #e4c36d;
-  font-size: 36px;
-  letter-spacing: 3px;
+.hero-content{max-width:650px}
+.tag{
+ color:var(--green);font-size:13px;
+ letter-spacing:3px;font-weight:bold;
 }
-
-.luxury-hero p {
-  color: #c6c6c6;
-  font-size: 15px;
-  line-height: 1.7;
+.hero h1{
+ font-size:clamp(38px,7vw,70px);
+ line-height:1.08;margin:18px 0;
 }
-
-.store-button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 14px 28px;
-  background: linear-gradient(135deg, #d9bd70, #98752d);
-  color: #080b09;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#d2d8d4;line-height:1.8;
+ max-width:520px;
+}
+.btn{
+ display:inline-block;margin-top:25px;
+ background:linear-gradient(120deg,#ffe08a,#b88628);
+ color:#151006;padding:14px 27px;
+ font-weight:900;border-radius:5px;
+}
+.features{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;padding:25px 5%;
+ background:#0a1711;
+}
+.feature{
+ text-align:center;padding:17px 8px;
+ border:1px solid #344a37;
+ border-radius:8px;color:var(--gold);
+ font-weight:bold;font-size:13px;
+}
+.feature span{
+ display:block;color:#fff;
+ margin-top:8px;font-size:12px;
+}
+.section{padding:65px 5%}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:var(--green);letter-spacing:3px}
+.heading h2{
+ font-size:clamp(25px,4vw,36px);
+ color:var(--gold);margin-top:10px;
+}
+.heading p{color:var(--muted);margin-top:10px}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:17px;
+}
+.category{
+ height:210px;position:relative;
+ overflow:hidden;border:1px solid #94732f;
+ border-radius:10px;background:#101c16;
+}
+.category img{
+ width:100%;height:100%;object-fit:cover;
+ transition:.4s;
+}
+.category:hover img{transform:scale(1.09)}
+.category:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent,rgba(0,0,0,.95));
+}
+.category h3{
+ position:absolute;bottom:20px;left:17px;
+ z-index:2;color:var(--gold);font-size:19px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.product{
+ background:#101a14;border:1px solid #465337;
+ border-radius:9px;overflow:hidden;
+ transition:.3s;
+}
+.product:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+}
+.product img{
+ width:100%;height:190px;object-fit:cover;
+}
+.product-info{padding:16px}
+.product-info h3{font-size:16px}
+.product-info p{
+ color:var(--muted);font-size:12px;
+ margin:9px 0;
+}
+.price{color:var(--gold);font-weight:bold;font-size:19px}
+.old{
+ color:#7e8880;text-decoration:line-through;
+ font-size:12px;margin-left:7px;
+}
+.order{
+ display:block;text-align:center;
+ background:linear-gradient(120deg,#e7c365,#a87920);
+ color:#111;padding:11px;
+ margin-top:14px;border-radius:4px;
+ font-weight:bold;font-size:13px;
+}
+.why{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;
+}
+.why-card{
+ background:#0d1912;border:1px solid #304333;
+ padding:25px 12px;text-align:center;
+ border-radius:9px;
+}
+.why-card b{color:var(--gold);font-size:17px}
+.why-card p{color:var(--muted);font-size:12px;margin-top:10px}
+.team{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:20px;max-width:700px;margin:auto;
+}
+.member{
+ padding:28px;text-align:center;
+ background:#111e16;border:1px solid #a17e35;
+ border-radius:10px;
+}
+.member h3{color:var(--gold);font-size:21px}
+.member p{color:var(--muted);margin-top:9px;font-size:13px}
+.contact{
+ text-align:center;
+ background:linear-gradient(120deg,#10291c,#07100c);
+ border-top:1px solid #9d7933;
+ padding:55px 20px;
+}
+.contact h2{color:var(--gold);font-size:30px}
+.contact p{color:#bdc8c0;margin-top:12px}
+footer{
+ padding:25px 5%;text-align:center;
+ color:#89958d;background:#030806;
+ font-size:12px;line-height:2;
+}
+@media(max-width:800px){
+ .nav{flex-direction:column}
+ .navlinks{justify-content:center;gap:13px}
+ .categories,.products{grid-template-columns:repeat(2,1fr)}
+ .features,.why{grid-template-columns:repeat(2,1fr)}
+ .hero{min-height:420px}
+}
+@media(max-width:420px){
+ .logo{font-size:20px}
+ .categories,.products{gap:10px}
+ .category{height:160px}
+ .product img{height:135px}
+ .product-info{padding:10px}
+ .member{padding:20px 8px}
 }
 </style>
+</head>
 
-<header class="luxury-header">
+<body>
 
-  <div class="store-logo">
-    YOUR PUBG STORE
-  </div>
+<div class="topbar">
+ <span>👑 PREMIUM GAMING STORE</span>
+ <span>TAHA AFZAL &nbsp; | &nbsp; MALIK AWAIS</span>
+ <span>✦ CUSTOMER SUPPORT</span>
+</div>
 
-  <div class="owners">
-    CREATED BY
-    <br><br>
-    <span>TAHA AFZAL</span>
-    &nbsp; | &nbsp;
-    <span>MALIK AWAIS</span>
-  </div>
+<nav class="nav">
+ <div class="logo">YOUR PUBG STORE</div>
+ <div class="navlinks">
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#team">Our Team</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
 
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">THE ULTIMATE GAMING DESTINATION</div>
+  <h1>YOUR <span>PUBG</span><br>STORE</h1>
+  <p>
+   Discover PUBG Mobile UC, Gaming Accounts,
+   Lucky Eggs, Special Grades and exclusive deals
+   in one premium gaming destination.
+  </p>
+  <a class="btn" href="#categories">EXPLORE STORE →</a>
+ </div>
 </header>
 
-<section class="luxury-hero">
+<div class="features">
+ <div class="feature">⚡ FAST SERVICE<span>Quick order processing</span></div>
+ <div class="feature">🛡 SECURE<span>Customer-first service</span></div>
+ <div class="feature">🎧 SUPPORT<span>Contact our team</span></div>
+ <div class="feature">💎 PREMIUM<span>Exclusive offers</span></div>
+</div>
 
-  <h1>LEVEL UP YOUR GAME</h1>
+<section class="section" id="categories">
+ <div class="heading">
+  <small>EXPLORE OUR STORE</small>
+  <h2>SHOP BY CATEGORY</h2>
+  <p>Find your favourite gaming services</p>
+ </div>
 
-  <p>
-    Your Premium PUBG Mobile Store
-    <br>
-    UC | Accounts | Lucky Eggs | Exclusive Deals
-  </p>
-
-  <a href="#products" class="store-button">
-    EXPLORE STORE
+ <div class="categories">
+  <a class="category" href="#products">
+   <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="PUBG UC">
+   <h3> PUBG UC </h3>
   </a>
-
+  <a class="category" href="#products">
+   <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Gaming accounts">
+   <h3>GAME ACCOUNTS</h3>
+  </a>
+  <a class="category" href="#products">
+   <img src="https://images.unsplash.com/photo-1605106702734-205df224ecce?w=600" alt="Lucky eggs">
+   <h3>LUCKY EGGS</h3>
+  </a>
+  <a class="category" href="#products">
+   <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600" alt="Gaming grades">
+   <h3>SPECIAL GRADES</h3>
+  </a>
+ </div>
 </section>
+
+<section class="section" id="products">
+ <div class="heading">
+  <small>HANDPICKED FOR GAMERS</small>
+  <h2>FEATURED PRODUCTS</h2>
+  <p>Explore our latest products and deals</p>
+ </div>
+
+ <div class="products">
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600" alt="UC package">
+   <div class="product-info">
+    <h3>60 UC PACKAGE</h3>
+    <p> PUBG Mobile UC Package</p>
+    <div class="price">Rs. 350 <span class="old">Rs. 400</span></div>
+    <a class="order" href="#contact">ORDER NOW</a>
+   </div>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Gaming account">
+   <div class="product-info">
+    <h3>PUBG ACCOUNT</h3>
+    <p>Premium Gaming Account</p>
+    <div class="price">Rs. 2,500</div>
+    <a class="order" href="#contact">ORDER NOW</a>
+   </div>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1605106702734-205df224ecce?w=600" alt="Lucky egg">
+   <div class="product-info">
+    <h3>LUCKY EGG</h3>
+    <p>Special Lucky Egg Collection</p>
+    <div class="price">Rs. 500</div>
+    <a class="order" href="#contact">ORDER NOW</a>
+   </div>
+  </div>
+
+  <div class="product">
+   <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600" alt="Special grade">
+   <div class="product-info">
+    <h3>SPECIAL GRADES</h3>
+    <p>Exclusive Gaming Grades</p>
+    <div class="price">Rs. 999</div>
+    <a class="order" href="#contact">ORDER NOW</a>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <small>OUR PROMISE</small>
+  <h2>WHY CHOOSE US?</h2>
+ </div>
+ <div class="why">
+  <div class="why-card"><b>⚡ FAST</b><p>Efficient order processing</p></div>
+  <div class="why-card"><b>🛡 TRUST</b><p>Transparent service</p></div>
+  <div class="why-card"><b>💎 QUALITY</b><p>Premium gaming offers</p></div>
+  <div class="why-card"><b>🎧 SUPPORT</b><p>Friendly customer support</p></div>
+ </div>
+</section>
+
+<section class="section" id="team">
+ <div class="heading">
+  <small>THE PEOPLE BEHIND THE STORE</small>
+  <h2>OUR MANAGEMENT TEAM</h2>
+ </div>
+ <div class="team">
+  <div class="member">
+   <h3>TAHA AFZAL</h3>
+   <p>Co-Founder & Owner</p>
+  </div>
+  <div class="member">
+   <h3>MALIK AWAIS</h3>
+   <p>Co-Founder & Owner</p>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>READY TO LEVEL UP?</h2>
+ <p>Contact YOUR PUBG STORE for orders and enquiries.</p>
+ <a class="btn" href="https://wa.me/923XXXXXXXXX">
+  CONTACT US ON WHATSAPP
+ </a>
+</section>
+
+<footer>
+ <b>YOUR PUBG STORE</b><br>
+ TAHA AFZAL | MALIK AWAIS<br>
+ © 2026 YOUR PUBG STORE. All Rights Reserved.<br>
+ Independent gaming store. Not affiliated with PUBG Mobile.
+</footer>
+
+</body>
+</html>
