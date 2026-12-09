@@ -542,5 +542,20 @@ footer{
  Independent gaming store. Not affiliated with PUBG Mobile.
 </footer>
 
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const { createClient } = supabase;
+
+  const SUPABASE_URL = "sb_secret_Rs7YG7dy4JY5xMle9Xa_eA_N09nIMuq";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oKB_DgPC-rPqn6D1RKmuWw_AKvWih7E";
+
+  window.supabaseClient = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
+
 </body>
 </html>
