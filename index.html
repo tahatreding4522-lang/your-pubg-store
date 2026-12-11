@@ -275,6 +275,75 @@ footer{
 
 /* END PREMIUM SOCIAL BUTTONS */
 
+/* CHIEF PUBG STORE - CUSTOMER ACCOUNT */
+
+.account-section {
+  padding: 55px 5%;
+  background: #080d0b;
+  border-top: 1px solid #263c32;
+}
+
+.account-box {
+  max-width: 480px;
+  margin: auto;
+  padding: 28px;
+  background: linear-gradient(145deg, #101814, #080d0b);
+  border: 1px solid #9e9b50;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.4);
+}
+
+.account-box h2 {
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.account-box p {
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.account-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  background: #080d0b;
+  color: #fff;
+  border: 1px solid #344b3e;
+  border-radius: 7px;
+  outline: none;
+}
+
+.account-box input:focus {
+  border-color: var(--gold);
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.account-actions button {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: linear-gradient(120deg, #9e8b40, #d4b45c);
+  color: #101010;
+  font-weight: bold;
+}
+
+#account-message {
+  margin-top: 15px;
+  color: var(--green);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 </style>
 </head>
 
@@ -301,6 +370,7 @@ footer{
   <a href="#products">Products</a>
   <a href="#team">Our Team</a>
   <a href="#contact">Contact</a>
+  <a href="#account">My Account</a>
  </div>
 </nav>
 
@@ -468,6 +538,50 @@ footer{
  </div>
 </section>
 
+<!-- CUSTOMER ACCOUNT SECTION -->
+<section class="account-section" id="account">
+  <div class="account-box">
+    <h2>MY ACCOUNT</h2>
+    <p>Join CHIEF PUBG STORE and manage your account.</p>
+
+    <input
+      type="text"
+      id="account-name"
+      placeholder="Your Full Name"
+      autocomplete="name"
+    >
+
+    <input
+      type="tel"
+      id="account-phone"
+      placeholder="WhatsApp Number"
+      autocomplete="tel"
+    >
+
+    <input
+      type="email"
+      id="account-email"
+      placeholder="Email Address"
+      autocomplete="email"
+    >
+
+    <input
+      type="password"
+      id="account-password"
+      placeholder="Password (minimum 8 characters)"
+      autocomplete="new-password"
+    >
+
+    <div class="account-actions">
+      <button type="button" id="signup-btn">CREATE ACCOUNT</button>
+      <button type="button" id="login-btn">LOGIN</button>
+    </div>
+
+    <p id="account-message" aria-live="polite"></p>
+  </div>
+</section>
+<!-- END CUSTOMER ACCOUNT SECTION -->
+
 <section class="section" id="team">
  <div class="heading">
   <small>THE PEOPLE BEHIND THE STORE</small>
@@ -555,6 +669,120 @@ footer{
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const client = window.supabaseClient;
+
+  const nameInput = document.getElementById("account-name");
+  const phoneInput = document.getElementById("account-phone");
+  const emailInput = document.getElementById("account-email");
+  const passwordInput = document.getElementById("account-password");
+  const message = document.getElementById("account-message");
+
+  const signupButton = document.getElementById("signup-btn");
+  const loginButton = document.getElementById("login-btn");
+
+  function showMessage(text) {
+    message.textContent = text;
+  }
+
+  signupButton.addEventListener("click", async function () {
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!name || !phone || !email || !password) {
+      showMessage("Please complete all fields.");
+      return;
+    }
+
+    if (password.length < 8) {
+      showMessage("Password must be at least 8 characters.");
+      return;
+    }
+
+    signupButton.disabled = true;
+    showMessage("Creating your account...");
+
+    try {
+      const { data, error } = await client.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: name,
+            phone: phone
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        const { error: profileError } = await client
+          .from("profiles")
+          .upsert({
+            id: data.user.id,
+            full_name: name,
+            phone: phone
+          });
+
+        if (profileError) throw profileError;
+      }
+
+      showMessage(
+        "Account created! Check your email for verification if requested."
+      );
+
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      signupButton.disabled = false;
+    }
+  });
+
+  loginButton.addEventListener("click", async function () {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      showMessage("Enter your email and password.");
+      return;
+    }
+
+    loginButton.disabled = true;
+    showMessage("Logging in...");
+
+    try {
+      const { data, error } = await client.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      const { error: profileError } = await client
+        .from("profiles")
+        .upsert({
+          id: data.user.id,
+          full_name: data.user.user_metadata.full_name || "",
+          phone: data.user.user_metadata.phone || ""
+        });
+
+      if (profileError) throw profileError;
+
+      showMessage("Welcome! You are successfully logged in.");
+
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      loginButton.disabled = false;
+    }
+  });
+});
 </script>
 
 </body>
